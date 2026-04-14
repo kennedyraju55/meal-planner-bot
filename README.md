@@ -1,142 +1,143 @@
-# 🍽️ Meal Planner Bot
+# 👨‍🍳 Meal Planner Bot
 
-![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white) ![MIT License](https://img.shields.io/badge/License-MIT-22c55e?style=flat-square) ![Gemma 4](https://img.shields.io/badge/Gemma_4-Google-4285F4?style=flat-square&logo=google&logoColor=white) ![Privacy-First](https://img.shields.io/badge/Privacy--First-100%25_Local-8b5cf6?style=flat-square) ![Ollama](https://img.shields.io/badge/Ollama-Powered-000000?style=flat-square&logo=ollama&logoColor=white)
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue?style=for-the-badge&logo=python)](https://www.python.org/) 
+[![MIT License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE) 
+[![Gemma 4](https://img.shields.io/badge/Powered%20by-Gemma%204-orange?style=for-the-badge)](https://deepmind.google/technologies/gemma/) 
+[![Privacy First](https://img.shields.io/badge/Privacy-First-red?style=for-the-badge&logo=shield)](https://en.wikipedia.org/wiki/Privacy_by_design) 
+[![Ollama](https://img.shields.io/badge/Local%20LLM-Ollama-darkblue?style=for-the-badge)](https://ollama.ai)
 
-**AI-powered meal planning assistant that generates personalized meal plans, detailed recipes, and consolidated shopping lists — all running 100 % locally on your machine.**
+> Intelligent meal and recipe generation powered by Gemma 4 and Ollama
 
----
+## 🏗️ Architecture
 
-## Architecture
-
-```
-┌──────────────────────────────────────────────────┐
-│                 Meal Planner Bot                  │
-│                                                  │
-│  ┌──────────┐  ┌──────────┐  ┌──────────────┐   │
-│  │   CLI    │  │  Web UI  │  │  REST API    │   │
-│  │  (Click) │  │(Streamlit)│  │  (FastAPI)   │   │
-│  └────┬─────┘  └────┬─────┘  └──────┬───────┘   │
-│       └──────────────┼───────────────┘           │
-│              ┌───────┴───────┐                   │
-│              │  Core Engine  │                   │
-│              │  meal_plan()  │                   │
-│              │  recipe()     │                   │
-│              │  shop_list()  │                   │
-│              └───────┬───────┘                   │
-│              ┌───────┴───────┐                   │
-│              │  Ollama LLM   │                   │
-│              │   (Gemma 4)   │                   │
-│              └───────────────┘                   │
-│  ┌───────────────────────────────────────────┐   │
-│  │  Storage: recipes.json | shopping_list    │   │
-│  └───────────────────────────────────────────┘   │
-└──────────────────────────────────────────────────┘
-```
-
----
+\\\
+User Input → FastAPI Endpoints → Preference Analyzer → Ollama + Gemma 4 Generator → Meal Formatter → Complete Meal Plan
+\\\
 
 ## ✨ Key Features
 
-- **10 Dietary Preferences** — omnivore, vegetarian, vegan, keto, paleo, mediterranean, gluten-free, dairy-free, pescatarian, and low-carb
-- **Flexible Meal Plans** — generate 1- to 14-day plans with breakfast, lunch, dinner, and snacks
-- **Allergy-Aware** — specify comma-separated allergens to automatically exclude unsafe ingredients
-- **Calorie Targeting** — set a daily calorie goal and the LLM plans portions accordingly
-- **Detailed Recipes** — request full recipes with ingredients, steps, prep/cook time, and nutrition info
-- **Smart Shopping Lists** — auto-generated consolidated lists grouped by category (produce, proteins, dairy, etc.)
-- **Calorie Extraction** — regex-based calorie parser that summarizes estimated totals from generated plans
-- **Recipe Saving** — persist favorite recipes to JSON for future reference
-- **Streamlit Web UI** — interactive browser interface for plan generation and recipe browsing
-- **100 % Local & Private** — your dietary data never leaves your machine
-
----
+- Generate meal plans from dietary preferences
+- Recipe suggestions with nutrition tracking
+- Dietary restriction support (vegan, gluten-free, keto)
+- Shopping list generation
+- Nutritional information and calorie tracking
+- Step-by-step cooking instructions
+- Ollama-based local LLM inference for privacy
+- Gemma 4 model for meal variations
+- Cooking time and difficulty estimates
+- Meal export in multiple formats
 
 ## 🚀 Quick Start
 
 ### Prerequisites
-
-| Requirement | Version |
-|-------------|---------|
-| Python      | 3.11+   |
-| Ollama      | latest  |
-| Gemma 4 model | pulled via Ollama |
+- Python 3.11 or higher
+- Ollama installed and running (for local LLM)
+- 4GB RAM minimum
 
 ### Installation
 
-```bash
+\\\ash
+# Clone the repository
 git clone https://github.com/kennedyraju55/meal-planner-bot.git
 cd meal-planner-bot
+
+# Create virtual environment
+python -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+
+# Install dependencies
 pip install -r requirements.txt
-ollama pull gemma4
-```
+\\\
 
-### Run
+### Running
 
-```bash
-# CLI — generate a 7-day vegan meal plan
-python -m src.meal_planner.cli --diet vegan --days 7 --calories 2000
+\\\ash
+# Start the application
+python -m main
+\\\
 
-# CLI — with allergy exclusions
-python -m src.meal_planner.cli --diet keto --allergies "peanuts,shellfish"
+## 🔧 Tech Stack
 
-# Web UI
-streamlit run src/meal_planner/web_ui.py
-
-# REST API
-uvicorn src.meal_planner.api:app --host 0.0.0.0 --port 8002
-
-# Docker
-docker compose up
-```
-
----
-
-## 🛠️ Tech Stack
-
-| Component        | Technology             |
-|------------------|------------------------|
-| Language         | Python 3.11+           |
-| LLM              | Gemma 4 via Ollama     |
-| CLI Framework    | Click + Rich           |
-| Web UI           | Streamlit              |
-| REST API         | FastAPI + Uvicorn      |
-| Data Storage     | JSON files             |
-| Configuration    | YAML (config.yaml)     |
-| Containerization | Docker + Docker Compose|
-| Testing          | pytest                 |
-
----
+| Component | Technology | Purpose |
+|-----------|-----------|---------|
+| **Backend Framework** | FastAPI | REST API endpoints |
+| **LLM Runtime** | Ollama | Local model execution |
+| **Model** | Gemma 4 | State-of-the-art language understanding |
+| **Language** | Python 3.11+ | Core development language |
+| **Processing** | NumPy/Pandas | Data manipulation |
+| **Privacy** | Local Processing | No cloud dependencies |
 
 ## 📁 Project Structure
 
-```
+\\\
 meal-planner-bot/
-├── src/meal_planner/
-│   ├── core.py        # Meal plan, recipe, and shopping list generation
-│   ├── cli.py         # Click CLI with interactive recipe REPL
-│   ├── web_ui.py      # Streamlit web interface
-│   ├── api.py         # FastAPI REST endpoints
-│   ├── utils.py       # Shopping list, calorie parsing, recipe saving
-│   └── config.py      # YAML config loader
-├── common/            # Shared LLM client
-├── tests/             # pytest test suite
-├── config.yaml        # Default configuration
-├── requirements.txt   # Python dependencies
-├── Dockerfile         # Container build
-└── docker-compose.yml # Multi-service orchestration
-```
+├── src/
+│   ├── __init__.py
+│   ├── core/
+│   │   ├── models.py          # Data models
+│   │   ├── config.py          # Configuration
+│   │   └── exceptions.py      # Custom exceptions
+│   ├── api/
+│   │   ├── routes.py          # FastAPI endpoints
+│   │   └── schemas.py         # Request/response schemas
+│   ├── services/
+│   │   ├── processor.py       # Main processing logic
+│   │   └── ollama.py          # Ollama integration
+│   └── utils/
+│       ├── logger.py          # Logging setup
+│       └── helpers.py         # Helper functions
+├── tests/
+│   ├── test_api.py
+│   ├── test_services.py
+│   └── conftest.py
+├── requirements.txt           # Python dependencies
+├── setup.py                   # Package configuration
+├── README.md                  # This file
+├── LICENSE                    # MIT License
+└── .gitignore                 # Git ignore rules
+\\\
+
+## 📖 Usage Examples
+
+\\\python
+from src.services import processor
+
+# Initialize processor
+proc = processor.MainProcessor()
+
+# Process your request
+result = proc.process("your input")
+print(result)
+\\\
+
+## 🤝 Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+1. Fork the repository
+2. Create your feature branch (\git checkout -b feature/AmazingFeature\)
+3. Commit your changes (\git commit -m 'Add AmazingFeature'\)
+4. Push to the branch (\git push origin feature/AmazingFeature\)
+5. Open a Pull Request
+
+## 📝 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 👨‍💻 Author
+
+**Kennedy Raju** - *Creator & Maintainer*
+
+- 🔗 [GitHub](https://github.com/kennedyraju55) - Follow for more projects
+- 📝 [Dev.to](https://dev.to/kennedyraju55) - Technical articles and tutorials
+- 💼 [LinkedIn](https://www.linkedin.com/in/nrk-raju-guthikonda-504066a8) - Professional network
+
+## ⭐ Show Your Support
+
+If you find this project helpful, please consider giving it a star! It helps others discover the project.
 
 ---
 
-## 👤 Author
-
-**Nrk Raju Guthikonda**
-
-- GitHub: [kennedyraju55](https://github.com/kennedyraju55)
-- Dev.to: [https://dev.to/kennedyraju55](https://dev.to/kennedyraju55)
-- LinkedIn: [https://www.linkedin.com/in/nrk-raju-guthikonda-504066a8/](https://www.linkedin.com/in/nrk-raju-guthikonda-504066a8/)
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
+**Last Updated:** April 14, 2026
+**Version:** 1.0.0
+**Status:** Active Development
